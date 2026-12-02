@@ -162,7 +162,7 @@
     a, button { font: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
-    /* Etiqueta: Web por NEAL.PE */
+    /* Etiqueta: Web hecha por NEAL.PE */
     .credito {
       display: inline-flex; align-items: center; gap: .65rem;
       box-sizing: border-box; height: var(--alto);
@@ -215,10 +215,11 @@
 
     @media (max-width: 40rem) {
       :host, .neal { --alto: 2.9rem; }
-      /* Apilados: la etiqueta abajo y el botón de contacto justo encima, alineados al mismo lado. */
-      .flota.zona-contacto.junto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--lift) + var(--ch, 3rem) + .5rem); }
+      /* Apilados: la etiqueta "Web hecha por NEAL.PE" arriba y el botón de WhatsApp debajo, alineados al mismo lado. */
+      .flota.zona-contacto.junto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--lift)); }
       .flota.zona-contacto.junto.left { left: max(1rem, env(safe-area-inset-left)); }
       .flota.zona-contacto.junto.right { right: max(1rem, env(safe-area-inset-right)); }
+      .flota.credito-caja.junto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--lift) + var(--hc, 3rem) + .5rem); }
       .credito { font-size: .8125rem; padding: 0 1rem 0 .5rem; }
       .credito img { width: 1.9rem; }
       .contacto strong { font-size: .875rem; }
@@ -240,9 +241,9 @@
   function crearCredito() {
     const el = document.createElement("div");
     el.className = `flota credito-caja ${cfg.posCredito}`;
-    el.innerHTML = `<a class="credito" href="${destinoUrl}" target="_blank" rel="noopener" aria-label="Web por NEAL.PE (se abre en una pestaña nueva)">
+    el.innerHTML = `<a class="credito" href="${destinoUrl}" target="_blank" rel="noopener" aria-label="Web hecha por NEAL.PE (se abre en una pestaña nueva)">
       <img src="${LOGO}" alt="" width="304" height="240" decoding="async">
-      <span>Web por <b>NEAL.PE</b></span><span class="flecha" aria-hidden="true">↗</span></a>`;
+      <span>Web hecha por <b>NEAL.PE</b></span><span class="flecha" aria-hidden="true">↗</span></a>`;
     caja.append(el);
     flotantes.push(el);
     return el;
@@ -257,7 +258,7 @@
         <span class="txt"><strong>¿Quieres una web así?</strong><small>Hablemos por WhatsApp.</small></span>
       </a>
     </div>`;
-    // Siempre completo: en PC va junto a la etiqueta y en celular se apila encima de ella.
+    // Siempre completo: en PC va junto a la etiqueta y en celular se apila debajo de ella.
     caja.append(el);
     flotantes.push(el);
     return el;
@@ -268,6 +269,7 @@
   const contacto = hayContacto ? crearContacto() : null;
   if (credito && contacto && cfg.posCredito === cfg.posContacto) {
     contacto.classList.add("junto");
+    credito.classList.add("junto");
     const pastilla0 = credito.querySelector(".credito");
     const alinear = () => {
       const a = pastilla0.offsetWidth,
@@ -276,6 +278,7 @@
       if (!a) return;
       contacto.style.setProperty("--cw", a + "px");
       contacto.style.setProperty("--ch", h + "px");
+      caja.style.setProperty("--hc", hc + "px");
       contacto.style.setProperty("--dy", (h - hc) / 2 + "px");
     };
     alinear();
