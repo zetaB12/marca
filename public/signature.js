@@ -185,8 +185,15 @@
     .contacto.mini:hover, .contacto.mini:focus-visible { gap: .7rem; padding: 0 1.2rem 0 .45rem; max-width: 20rem; }
     .contacto.mini:hover .txt, .contacto.mini:focus-visible .txt { opacity: 1; width: auto; }
 
+    /* Ocultos al bajar, visibles al subir (solo celular; lo activa el script con .oculto) */
+    .neal.oculto .flota { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
+
     @media (max-width: 40rem) {
       :host, .neal { --alto: 2.9rem; }
+      /* Apilados: la etiqueta abajo y el botón de contacto justo encima, alineados al mismo lado. */
+      .flota.zona-contacto.junto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--lift) + var(--ch, 3rem) + .5rem); }
+      .flota.zona-contacto.junto.left { left: max(1rem, env(safe-area-inset-left)); }
+      .flota.zona-contacto.junto.right { right: max(1rem, env(safe-area-inset-right)); }
       .credito { font-size: .8125rem; padding: 0 1rem 0 .5rem; }
       .credito img { width: 1.9rem; }
       .contacto strong { font-size: .875rem; }
@@ -225,10 +232,7 @@
         <span class="txt"><strong>¿Quieres una web así?</strong><small>Hablemos por WhatsApp.</small></span>
       </a>
     </div>`;
-    const enlace = el.querySelector(".contacto");
-    // En PC queda abierto. En celular no cabe junto a la etiqueta: nace como un círculo con el
-    // icono y se expande al tocarlo o con el foco.
-    if (matchMedia("(max-width: 40rem)").matches) enlace.classList.add("mini");
+    // Siempre completo: en PC va junto a la etiqueta y en celular se apila encima de ella.
     caja.append(el);
     flotantes.push(el);
     return el;
@@ -244,6 +248,7 @@
       const a = pastilla0.offsetWidth, h = pastilla0.offsetHeight, hc = contacto.offsetHeight;
       if (!a) return;
       contacto.style.setProperty("--cw", a + "px");
+      contacto.style.setProperty("--ch", h + "px");
       contacto.style.setProperty("--dy", (h - hc) / 2 + "px");
     };
     alinear();
@@ -277,6 +282,21 @@
     medir();
     setInterval(medir, 400);
     addEventListener("resize", medir, { passive: true });
+  }
+
+  // En celular: al bajar se ocultan, al subir (o al volver al inicio) reaparecen.
+  function ocultarAlBajar() {
+    const movil = matchMedia("(max-width: 40rem)");
+    let ultimo = scrollY, ocupado = false;
+    const revisar = () => {
+      ocupado = false;
+      const y = Math.max(0, scrollY), dy = y - ultimo;
+      if (!movil.matches || y < 60) caja.classList.remove("oculto");
+      else if (dy > 8) caja.classList.add("oculto");
+      else if (dy < -6) caja.classList.remove("oculto");
+      if (Math.abs(dy) > 6) ultimo = y;
+    };
+    addEventListener("scroll", () => { if (!ocupado) { ocupado = true; requestAnimationFrame(revisar); } }, { passive: true });
   }
 
   function mostrarFlotantes() {
@@ -349,6 +369,7 @@
   function montar() {
     document.documentElement.append(host);
     evitarSolape();
+    ocultarAlBajar();
     intro();
   }
   if (document.documentElement) montar();
