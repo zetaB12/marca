@@ -9,32 +9,56 @@
   window.__nealSignature = true;
 
   // Logotipo NEAL en blanco (generado a partir del logo original, sin redibujarlo).
-  const LOGO = "data:image/webp;base64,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";
+  const LOGO =
+    "data:image/webp;base64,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";
 
   // ---------- Configuración (atributos data-* de la etiqueta <script>) ----------
   const tag = document.currentScript;
   const d = (tag && tag.dataset) || {};
-  const flag = (v, def) => (v === undefined ? def : !/^(false|off|0|no)$/i.test(v));
-  const num = (v, def) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : def);
+  const flag = (v, def) =>
+    v === undefined ? def : !/^(false|off|0|no)$/i.test(v);
+  const num = (v, def) =>
+    Number.isFinite(parseFloat(v)) ? parseFloat(v) : def;
   const lado = (v, def) => (v === "left" || v === "right" ? v : def);
 
   // Dominio de la web donde corre el script (sin "www."). Se envía solo, sin configurar nada.
   const dominio = location.hostname.replace(/^www\./, "").toLowerCase();
-  const esLocal = !dominio || dominio === "localhost" || /^[\d.]+$/.test(dominio) || dominio.includes(":") || /\.(local|test)$/.test(dominio);
-  const sitio = (d.site || (esLocal ? "local" : dominio)).replace(/[^a-z0-9.-]/gi, "").toLowerCase();
+  const esLocal =
+    !dominio ||
+    dominio === "localhost" ||
+    /^[\d.]+$/.test(dominio) ||
+    dominio.includes(":") ||
+    /\.(local|test)$/.test(dominio);
+  const sitio = (d.site || (esLocal ? "local" : dominio))
+    .replace(/[^a-z0-9.-]/gi, "")
+    .toLowerCase();
   // Nombre del negocio, sacado del dominio: akari.neal.pe → "Akari"; mi-tienda.com → "Mi Tienda".
   const nombreDe = (h) => {
     const partes = h.split(".");
     let base;
-    if (partes.length > 2 && partes.slice(-2).join(".") === "neal.pe") base = partes[0];
+    if (partes.length > 2 && partes.slice(-2).join(".") === "neal.pe")
+      base = partes[0];
     else {
-      while (partes.length > 1 && /^(pe|com|net|org|co|edu|gob|info|site|app|shop|store)$/.test(partes[partes.length - 1])) partes.pop();
+      while (
+        partes.length > 1 &&
+        /^(pe|com|net|org|co|edu|gob|info|site|app|shop|store)$/.test(
+          partes[partes.length - 1],
+        )
+      )
+        partes.pop();
       base = partes[partes.length - 1];
     }
-    return base.split("-").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+    return base
+      .split("-")
+      .filter(Boolean)
+      .map((w) => w[0].toUpperCase() + w.slice(1))
+      .join(" ");
   };
   // En pruebas locales no hay dominio real: se usa el principio del título de la página ("Akari: shawarma… | …" → "Akari").
-  const deTitulo = (document.title || "").split(/\s*[:|–—·]\s*/)[0].trim().slice(0, 40);
+  const deTitulo = (document.title || "")
+    .split(/\s*[:|–—·]\s*/)[0]
+    .trim()
+    .slice(0, 40);
   const negocio = (d.name || (esLocal ? deTitulo : nombreDe(sitio))).trim();
   const origen = esLocal && !d.site ? location.host || "local" : sitio;
   const cfg = {
@@ -90,7 +114,8 @@
   // ---------- Contenedor aislado ----------
   const host = document.createElement("div");
   host.setAttribute("data-neal-signature", cfg.sitio);
-  host.style.cssText = "all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none;";
+  host.style.cssText =
+    "all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none;";
   const raiz = host.attachShadow({ mode: "closed" });
 
   const ICONO_WSP =
@@ -245,7 +270,9 @@
     contacto.classList.add("junto");
     const pastilla0 = credito.querySelector(".credito");
     const alinear = () => {
-      const a = pastilla0.offsetWidth, h = pastilla0.offsetHeight, hc = contacto.offsetHeight;
+      const a = pastilla0.offsetWidth,
+        h = pastilla0.offsetHeight,
+        hc = contacto.offsetHeight;
       if (!a) return;
       contacto.style.setProperty("--cw", a + "px");
       contacto.style.setProperty("--ch", h + "px");
@@ -270,13 +297,17 @@
         try {
           for (const e of document.querySelectorAll(cfg.evitar)) {
             const r = e.getBoundingClientRect();
-            if (r.width > 0 && r.height > 0 && r.bottom >= innerHeight - 2) alto = Math.max(alto, innerHeight - r.top);
+            if (r.width > 0 && r.height > 0 && r.bottom >= innerHeight - 2)
+              alto = Math.max(alto, innerHeight - r.top);
           }
         } catch {}
       }
       if (alto !== ultimo) {
         ultimo = alto;
-        caja.style.setProperty("--lift", alto ? `${Math.round(alto)}px` : "0px");
+        caja.style.setProperty(
+          "--lift",
+          alto ? `${Math.round(alto)}px` : "0px",
+        );
       }
     };
     medir();
@@ -287,20 +318,33 @@
   // En celular: al bajar se ocultan, al subir (o al volver al inicio) reaparecen.
   function ocultarAlBajar() {
     const movil = matchMedia("(max-width: 40rem)");
-    let ultimo = scrollY, ocupado = false;
+    let ultimo = scrollY,
+      ocupado = false;
     const revisar = () => {
       ocupado = false;
-      const y = Math.max(0, scrollY), dy = y - ultimo;
+      const y = Math.max(0, scrollY),
+        dy = y - ultimo;
       if (!movil.matches || y < 60) caja.classList.remove("oculto");
       else if (dy > 8) caja.classList.add("oculto");
       else if (dy < -6) caja.classList.remove("oculto");
       if (Math.abs(dy) > 6) ultimo = y;
     };
-    addEventListener("scroll", () => { if (!ocupado) { ocupado = true; requestAnimationFrame(revisar); } }, { passive: true });
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ocupado) {
+          ocupado = true;
+          requestAnimationFrame(revisar);
+        }
+      },
+      { passive: true },
+    );
   }
 
   function mostrarFlotantes() {
-    flotantes.forEach((el, i) => setTimeout(() => el.classList.add("ver"), reducir ? 0 : 120 + i * 180));
+    flotantes.forEach((el, i) =>
+      setTimeout(() => el.classList.add("ver"), reducir ? 0 : 120 + i * 180),
+    );
   }
 
   // ---------- Caída del logotipo ----------
@@ -308,7 +352,11 @@
   // se despliega a partir de ese punto. Sin movimiento (o si ya se vio), todo aparece de una vez.
   async function intro() {
     const quiere =
-      cfg.intro && credito && !reducir && document.visibilityState === "visible" && !(cfg.unaVez && guardar.leer("intro-" + cfg.sitio));
+      cfg.intro &&
+      credito &&
+      !reducir &&
+      document.visibilityState === "visible" &&
+      !(cfg.unaVez && guardar.leer("intro-" + cfg.sitio));
     if (!quiere) return mostrarFlotantes();
     if (cfg.unaVez) guardar.poner("intro-" + cfg.sitio);
 
@@ -336,17 +384,33 @@
     chip.innerHTML = `<img src="${LOGO}" alt="" width="304" height="240">`;
     caja.append(chip);
 
-    const x = r.left, y = r.top;
+    const x = r.left,
+      y = r.top;
     const desde = -lado - 12 - y; // fuera de la pantalla, por encima
     const anim = chip.animate(
       [
-        { transform: `translate(${x}px,${y + desde}px) rotate(-24deg)`, offset: 0, easing: "cubic-bezier(.55,0,.95,.5)" },
+        {
+          transform: `translate(${x}px,${y + desde}px) rotate(-24deg)`,
+          offset: 0,
+          easing: "cubic-bezier(.55,0,.95,.5)",
+        },
         // Impacto: se aplasta un poco...
-        { transform: `translate(${x}px,${y}px) rotate(0deg) scale(1.12,.84)`, offset: 0.6, easing: "cubic-bezier(.2,.7,.3,1)" },
+        {
+          transform: `translate(${x}px,${y}px) rotate(0deg) scale(1.12,.84)`,
+          offset: 0.6,
+          easing: "cubic-bezier(.2,.7,.3,1)",
+        },
         // ...rebota apenas...
-        { transform: `translate(${x}px,${y - lado * 0.16}px) rotate(3deg) scale(.96,1.05)`, offset: 0.78, easing: "cubic-bezier(.7,0,.9,.4)" },
+        {
+          transform: `translate(${x}px,${y - lado * 0.16}px) rotate(3deg) scale(.96,1.05)`,
+          offset: 0.78,
+          easing: "cubic-bezier(.7,0,.9,.4)",
+        },
         // ...y se asienta.
-        { transform: `translate(${x}px,${y}px) rotate(0deg) scale(1)`, offset: 1 },
+        {
+          transform: `translate(${x}px,${y}px) rotate(0deg) scale(1)`,
+          offset: 1,
+        },
       ],
       { duration: T, fill: "forwards" },
     );
@@ -357,9 +421,14 @@
     credito.classList.remove("espera");
     credito.classList.add("ver");
     chip.remove();
-    requestAnimationFrame(() => requestAnimationFrame(() => (credito.style.transition = "")));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => (credito.style.transition = "")),
+    );
     pastilla.animate(
-      [{ clipPath: `inset(0 calc(100% - ${lado}px) 0 0 round 999px)` }, { clipPath: "inset(0 0 0 0 round 999px)" }],
+      [
+        { clipPath: `inset(0 calc(100% - ${lado}px) 0 0 round 999px)` },
+        { clipPath: "inset(0 0 0 0 round 999px)" },
+      ],
       { duration: 460, easing: "cubic-bezier(.16,1,.3,1)" },
     );
     mostrarFlotantes();
