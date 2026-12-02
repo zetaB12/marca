@@ -176,7 +176,9 @@
     .credito img { display: block; width: 2.1rem; height: auto; }
     /* Mientras cae el logotipo la etiqueta espera sin verse ni moverse. */
     .flota.espera { opacity: 0 !important; transform: none !important; transition: none !important; }
-    .credito b { font-weight: 700; letter-spacing: .04em; }
+    .credito .lema { display: flex; flex-direction: column; gap: .2rem; }
+    .credito .lema small { font-size: .6875rem; font-weight: 500; color: var(--gris); letter-spacing: .02em; line-height: 1; }
+    .credito b { font-weight: 700; letter-spacing: .04em; line-height: 1; }
     .credito span.flecha { color: var(--gris); transition: color .25s, transform .25s; display: inline-block; }
     .credito:hover { border-color: rgb(251 203 33 / .6); }
     .credito:hover .flecha { color: var(--acento); transform: translate(1px, -1px); }
@@ -221,6 +223,7 @@
       .flota.zona-contacto.junto.right { right: max(1rem, env(safe-area-inset-right)); }
       .flota.credito-caja.junto { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--lift) + var(--hc, 3rem) + .5rem); }
       .credito { font-size: .8125rem; padding: 0 1rem 0 .5rem; }
+      .credito .lema small { font-size: .625rem; }
       .credito img { width: 1.9rem; }
       .contacto strong { font-size: .875rem; }
     }
@@ -243,7 +246,7 @@
     el.className = `flota credito-caja ${cfg.posCredito}`;
     el.innerHTML = `<a class="credito" href="${destinoUrl}" target="_blank" rel="noopener" aria-label="Web hecha por NEAL.PE (se abre en una pestaña nueva)">
       <img src="${LOGO}" alt="" width="304" height="240" decoding="async">
-      <span>Web hecha por <b>NEAL.PE</b></span><span class="flecha" aria-hidden="true">↗</span></a>`;
+      <span class="lema"><small>Web hecha por</small><b>NEAL.PE</b></span><span class="flecha" aria-hidden="true">↗</span></a>`;
     caja.append(el);
     flotantes.push(el);
     return el;
